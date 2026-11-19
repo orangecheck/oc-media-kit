@@ -26,7 +26,10 @@ transparency.
 The family's own mark is the isometric check, not the §. It is drawn
 in [`@orangecheck/mark`](https://www.npmjs.com/package/@orangecheck/mark),
 not in this kit, and ochk.io and ochk.io/docs take their icons from its
-`assets/favicon/` set. The kit's `orangecheck` (§) and `docs` entries
+`assets/favicon/` set. The kit carries the published files, and artwork
+drawn from them, in `dist/orangecheck-mark/`: the smooth mark beside words,
+the pixel mark (the same check in 32 by 20 square cells) where it stands
+alone, at whole pixels a cell. The kit's `orangecheck` (§) and `docs` entries
 stay for artwork made with them; do not use them for a new icon of
 orangecheck itself.
 

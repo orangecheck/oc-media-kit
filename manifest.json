@@ -1,6 +1,6 @@
 {
   "$schema": "https://ochk.io/schemas/media-kit-manifest.v1.json",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "palette": {
     "orange": "#f97316",
     "orange_deep": "#ea580c",
@@ -21092,5 +21092,90 @@
         }
       }
     }
-  ]
+  ],
+  "family_mark": {
+    "package": "@orangecheck/mark@0.4.0",
+    "source": "https://ochk.io/docs/integration/sign-in-button",
+    "svg": {
+      "orangecheck-mark-brand.svg": "dist/orangecheck-mark/svg/orangecheck-mark-brand.svg",
+      "orangecheck-mark-mono-black.svg": "dist/orangecheck-mark/svg/orangecheck-mark-mono-black.svg",
+      "orangecheck-mark-mono-white.svg": "dist/orangecheck-mark/svg/orangecheck-mark-mono-white.svg",
+      "orangecheck-mark-mono.svg": "dist/orangecheck-mark/svg/orangecheck-mark-mono.svg",
+      "orangecheck-mark-pixel-brand.svg": "dist/orangecheck-mark/svg/orangecheck-mark-pixel-brand.svg",
+      "orangecheck-mark-pixel-tile.svg": "dist/orangecheck-mark/svg/orangecheck-mark-pixel-tile.svg",
+      "orangecheck-mark-tile.svg": "dist/orangecheck-mark/svg/orangecheck-mark-tile.svg"
+    },
+    "png": {
+      "orangecheck-mark-brand-128.png": "dist/orangecheck-mark/png/orangecheck-mark-brand-128.png",
+      "orangecheck-mark-brand-16.png": "dist/orangecheck-mark/png/orangecheck-mark-brand-16.png",
+      "orangecheck-mark-brand-24.png": "dist/orangecheck-mark/png/orangecheck-mark-brand-24.png",
+      "orangecheck-mark-brand-256.png": "dist/orangecheck-mark/png/orangecheck-mark-brand-256.png",
+      "orangecheck-mark-brand-32.png": "dist/orangecheck-mark/png/orangecheck-mark-brand-32.png",
+      "orangecheck-mark-brand-40.png": "dist/orangecheck-mark/png/orangecheck-mark-brand-40.png",
+      "orangecheck-mark-brand-48.png": "dist/orangecheck-mark/png/orangecheck-mark-brand-48.png",
+      "orangecheck-mark-brand-64.png": "dist/orangecheck-mark/png/orangecheck-mark-brand-64.png",
+      "orangecheck-mark-brand-80.png": "dist/orangecheck-mark/png/orangecheck-mark-brand-80.png",
+      "orangecheck-mark-brand-96.png": "dist/orangecheck-mark/png/orangecheck-mark-brand-96.png",
+      "orangecheck-mark-mono-black-128.png": "dist/orangecheck-mark/png/orangecheck-mark-mono-black-128.png",
+      "orangecheck-mark-mono-black-16.png": "dist/orangecheck-mark/png/orangecheck-mark-mono-black-16.png",
+      "orangecheck-mark-mono-black-24.png": "dist/orangecheck-mark/png/orangecheck-mark-mono-black-24.png",
+      "orangecheck-mark-mono-black-256.png": "dist/orangecheck-mark/png/orangecheck-mark-mono-black-256.png",
+      "orangecheck-mark-mono-black-32.png": "dist/orangecheck-mark/png/orangecheck-mark-mono-black-32.png",
+      "orangecheck-mark-mono-black-40.png": "dist/orangecheck-mark/png/orangecheck-mark-mono-black-40.png",
+      "orangecheck-mark-mono-black-48.png": "dist/orangecheck-mark/png/orangecheck-mark-mono-black-48.png",
+      "orangecheck-mark-mono-black-64.png": "dist/orangecheck-mark/png/orangecheck-mark-mono-black-64.png",
+      "orangecheck-mark-mono-black-80.png": "dist/orangecheck-mark/png/orangecheck-mark-mono-black-80.png",
+      "orangecheck-mark-mono-black-96.png": "dist/orangecheck-mark/png/orangecheck-mark-mono-black-96.png",
+      "orangecheck-mark-mono-white-128.png": "dist/orangecheck-mark/png/orangecheck-mark-mono-white-128.png",
+      "orangecheck-mark-mono-white-16.png": "dist/orangecheck-mark/png/orangecheck-mark-mono-white-16.png",
+      "orangecheck-mark-mono-white-24.png": "dist/orangecheck-mark/png/orangecheck-mark-mono-white-24.png",
+      "orangecheck-mark-mono-white-256.png": "dist/orangecheck-mark/png/orangecheck-mark-mono-white-256.png",
+      "orangecheck-mark-mono-white-32.png": "dist/orangecheck-mark/png/orangecheck-mark-mono-white-32.png",
+      "orangecheck-mark-mono-white-40.png": "dist/orangecheck-mark/png/orangecheck-mark-mono-white-40.png",
+      "orangecheck-mark-mono-white-48.png": "dist/orangecheck-mark/png/orangecheck-mark-mono-white-48.png",
+      "orangecheck-mark-mono-white-64.png": "dist/orangecheck-mark/png/orangecheck-mark-mono-white-64.png",
+      "orangecheck-mark-mono-white-80.png": "dist/orangecheck-mark/png/orangecheck-mark-mono-white-80.png",
+      "orangecheck-mark-mono-white-96.png": "dist/orangecheck-mark/png/orangecheck-mark-mono-white-96.png",
+      "orangecheck-mark-pixel-brand-128.png": "dist/orangecheck-mark/png/orangecheck-mark-pixel-brand-128.png",
+      "orangecheck-mark-pixel-brand-256.png": "dist/orangecheck-mark/png/orangecheck-mark-pixel-brand-256.png",
+      "orangecheck-mark-pixel-brand-32.png": "dist/orangecheck-mark/png/orangecheck-mark-pixel-brand-32.png",
+      "orangecheck-mark-pixel-brand-512.png": "dist/orangecheck-mark/png/orangecheck-mark-pixel-brand-512.png",
+      "orangecheck-mark-pixel-brand-64.png": "dist/orangecheck-mark/png/orangecheck-mark-pixel-brand-64.png",
+      "orangecheck-mark-pixel-brand-96.png": "dist/orangecheck-mark/png/orangecheck-mark-pixel-brand-96.png",
+      "orangecheck-mark-pixel-tile-144.png": "dist/orangecheck-mark/png/orangecheck-mark-pixel-tile-144.png",
+      "orangecheck-mark-pixel-tile-192.png": "dist/orangecheck-mark/png/orangecheck-mark-pixel-tile-192.png",
+      "orangecheck-mark-pixel-tile-384.png": "dist/orangecheck-mark/png/orangecheck-mark-pixel-tile-384.png",
+      "orangecheck-mark-pixel-tile-48.png": "dist/orangecheck-mark/png/orangecheck-mark-pixel-tile-48.png",
+      "orangecheck-mark-pixel-tile-480.png": "dist/orangecheck-mark/png/orangecheck-mark-pixel-tile-480.png",
+      "orangecheck-mark-pixel-tile-96.png": "dist/orangecheck-mark/png/orangecheck-mark-pixel-tile-96.png",
+      "orangecheck-mark-tile-128.png": "dist/orangecheck-mark/png/orangecheck-mark-tile-128.png",
+      "orangecheck-mark-tile-16.png": "dist/orangecheck-mark/png/orangecheck-mark-tile-16.png",
+      "orangecheck-mark-tile-24.png": "dist/orangecheck-mark/png/orangecheck-mark-tile-24.png",
+      "orangecheck-mark-tile-256.png": "dist/orangecheck-mark/png/orangecheck-mark-tile-256.png",
+      "orangecheck-mark-tile-32.png": "dist/orangecheck-mark/png/orangecheck-mark-tile-32.png",
+      "orangecheck-mark-tile-40.png": "dist/orangecheck-mark/png/orangecheck-mark-tile-40.png",
+      "orangecheck-mark-tile-48.png": "dist/orangecheck-mark/png/orangecheck-mark-tile-48.png",
+      "orangecheck-mark-tile-64.png": "dist/orangecheck-mark/png/orangecheck-mark-tile-64.png",
+      "orangecheck-mark-tile-80.png": "dist/orangecheck-mark/png/orangecheck-mark-tile-80.png",
+      "orangecheck-mark-tile-96.png": "dist/orangecheck-mark/png/orangecheck-mark-tile-96.png"
+    },
+    "favicon": {
+      "android-chrome-192x192.png": "dist/orangecheck-mark/favicon/android-chrome-192x192.png",
+      "android-chrome-512x512.png": "dist/orangecheck-mark/favicon/android-chrome-512x512.png",
+      "apple-touch-icon.png": "dist/orangecheck-mark/favicon/apple-touch-icon.png",
+      "favicon-16x16.png": "dist/orangecheck-mark/favicon/favicon-16x16.png",
+      "favicon-32x32.png": "dist/orangecheck-mark/favicon/favicon-32x32.png",
+      "favicon-48x48.png": "dist/orangecheck-mark/favicon/favicon-48x48.png",
+      "favicon.ico": "dist/orangecheck-mark/favicon/favicon.ico",
+      "favicon.svg": "dist/orangecheck-mark/favicon/favicon.svg"
+    },
+    "artwork": {
+      "avatar-pixel-480x480.png": "dist/orangecheck-mark/artwork/avatar-pixel-480x480.png",
+      "avatar-pixel-960x960.png": "dist/orangecheck-mark/artwork/avatar-pixel-960x960.png",
+      "avatar-smooth-480x480.png": "dist/orangecheck-mark/artwork/avatar-smooth-480x480.png",
+      "og-pixel-1200x630.png": "dist/orangecheck-mark/artwork/og-pixel-1200x630.png",
+      "og-smooth-1200x630.png": "dist/orangecheck-mark/artwork/og-smooth-1200x630.png",
+      "banner-pixel-1500x500.png": "dist/orangecheck-mark/artwork/banner-pixel-1500x500.png"
+    }
+  }
 }

@@ -301,12 +301,43 @@ orangecheck's own mark is the isometric check, drawn in
 ochk.io and ochk.io/docs take their favicons from its `assets/favicon/`
 set, not from `dist/orangecheck/` or `dist/docs/`.
 
+## orangecheck's mark: smooth and in pixels
+
+`dist/orangecheck-mark/` is the check, in two drawings of the same three
+faces:
+
+- **smooth**, for anything beside words: a button, a header, a favicon.
+- **pixel**, 32 by 20 square cells, for an avatar, a social card, a banner or
+  a game's title screen. Its edges stay hard only at whole pixels a cell, so
+  use the sizes given, or scale by whole numbers with nearest-neighbour.
+
+```
+dist/orangecheck-mark/
+  svg/        every variant as SVG (brand, tile, mono, pixel-brand, pixel-tile)
+  png/        each at its sizes: smooth 16 to 256px wide, pixel 32 to 512px,
+              the pixel tile 48 to 480px
+  favicon/    the favicon set ochk.io links
+  artwork/    avatar-pixel-480x480, avatar-pixel-960x960, avatar-smooth-480x480,
+              og-pixel-1200x630, og-smooth-1200x630, banner-pixel-1500x500
+```
+
+None of it is drawn here. `build/familymark.py` takes the
+`@orangecheck/mark` version pinned in `build/familymark.lock.json` from npm,
+refuses it unless it matches the pinned integrity, copies its `svg/`, `png/`
+and `favicon/` as they are, and draws `artwork/` from the package's own
+geometry. A new mark version is a new pin: set `version`, `tarball` and
+`integrity` (`npm view @orangecheck/mark@<version> dist.integrity`), then run
+`python3 build/familymark.py`. `manifest.json` indexes it under `family_mark`.
+
 ## Regenerating
 
 ```bash
 pip install -r build/requirements.txt
 python3 build/build.py
 ```
+
+`build.py` ends with `familymark.py`, which needs only Pillow and can run on
+its own.
 
 Edits land in `build/brands.py` (the brand catalog) — adding a new brand
 is one `Brand(...)` entry. The pipeline regenerates every variant,

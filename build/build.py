@@ -57,6 +57,7 @@ from brands import (
 )
 
 import aurorabanner as banner
+import familymark
 import auroramark as au
 import youtube as yt
 
@@ -751,7 +752,7 @@ def main() -> None:
 
     manifest = {
         "$schema": "https://ochk.io/schemas/media-kit-manifest.v1.json",
-        "version": "1.5.0",
+        "version": "1.6.0",
         "palette": {
             "orange": ORANGE,
             "orange_deep": "#ea580c",
@@ -805,6 +806,10 @@ def main() -> None:
         print(f"    {n_svg:3d} svgs · {n_png:4d} pngs · {n_fav} favicon files "
               f"· {n_ban} banners · {n_yt} youtube · ×{len(SKINS)} skins")
         manifest["brands"].append(entry)
+
+    # orangecheck's own mark, the check: copied and drawn from the pinned @orangecheck/mark.
+    manifest["family_mark"] = familymark.build_pinned(DIST / "orangecheck-mark")
+    print(f"  family mark: {manifest['family_mark']['package']}")
 
     (REPO / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
