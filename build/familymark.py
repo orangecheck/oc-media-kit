@@ -32,7 +32,7 @@ import tarfile
 import urllib.request
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 REPO = Path(__file__).resolve().parent.parent
 LOCK = Path(__file__).resolve().parent / "familymark.lock.json"
@@ -40,6 +40,10 @@ REGISTRY = "https://registry.npmjs.org/@orangecheck/mark/-/"
 INK = (10, 10, 10)  # #0A0A0A
 # Supersampling for the smooth mark: drawn this many times larger, then reduced.
 SS = 8
+FONTS = Path(__file__).resolve().parent / "fonts"
+PAPER, MUTED, ORANGE = (250, 250, 250), (163, 163, 163), (249, 115, 22)
+# What a header says: ochk.app's own headline, as its home page shows it.
+HEADER_WORDS = ("orangecheck", "Sign in without showing your ID.", "ochk.app")
 
 
 def tarball(lock: dict) -> bytes:
@@ -124,6 +128,34 @@ def draw_smooth(size: tuple[int, int], box: tuple[int, int], faces, mark_w: int)
     return big.resize(size, Image.Resampling.LANCZOS)
 
 
+def draw_header(size: tuple[int, int], box: tuple[int, int], faces, mark_w: int) -> Image.Image:
+    """The smooth mark beside the wordmark, ochk.app's headline and its address, centred as one group.
+
+    Kept in the canvas's middle band, clear of the corner where a profile picture sits over a header."""
+    k = 4
+    w, h = size
+    big = Image.new("RGB", (w * k, h * k), INK)
+    d = ImageDraw.Draw(big)
+    name, line, url = HEADER_WORDS
+    f_name = ImageFont.truetype(str(FONTS / "Inter-SemiBold.ttf"), 76 * k)
+    f_line = ImageFont.truetype(str(FONTS / "Inter-Regular.ttf"), 34 * k)
+    f_url = ImageFont.truetype(str(FONTS / "JetBrainsMono-Medium.ttf"), 30 * k)
+    mark_h = mark_w * box[1] / box[0]
+    gap = 64
+    text_w = max(d.textlength(t, font=f) for t, f in ((name, f_name), (line, f_line), (url, f_url))) / k
+    left = (w - (mark_w + gap + text_w)) / 2
+    sk = mark_w * k / box[0]
+    mx, my = left * k, (h * k - box[1] * sk) / 2
+    for fill, pts in faces:
+        d.polygon([(mx + x * sk, my + y * sk) for x, y in pts], fill=fill)
+    tx, top = (left + mark_w + gap) * k, (h / 2 - 98) * k
+    d.text((tx, top), name, font=f_name, fill=PAPER, anchor="lt")
+    d.text((tx, top + 104 * k), line, font=f_line, fill=MUTED, anchor="lt")
+    d.text((tx, top + 160 * k), url, font=f_url, fill=ORANGE, anchor="lt")
+    assert mark_h < h, "the mark is taller than the header"
+    return big.resize(size, Image.Resampling.LANCZOS)
+
+
 # The artwork a kit adds: (file, canvas, how, size). Pixel scales are whole px per cell, so every edge stays hard.
 ARTWORK = [
     ("avatar-pixel-480x480.png", (480, 480), "pixel", 10),
@@ -132,6 +164,7 @@ ARTWORK = [
     ("og-pixel-1200x630.png", (1200, 630), "pixel", 12),
     ("og-smooth-1200x630.png", (1200, 630), "smooth", 480),
     ("banner-pixel-1500x500.png", (1500, 500), "pixel", 9),
+    ("x-header-1500x500.png", (1500, 500), "header", 200),
 ]
 
 
@@ -161,7 +194,9 @@ def build(out: Path, data: bytes, package: str) -> dict:
     box, faces = smooth_faces(files["svg/orangecheck-mark-brand.svg"].decode())
     (out / "artwork").mkdir(parents=True, exist_ok=True)
     for name, size, how, n in ARTWORK:
-        img = draw_pixel(size, grid, runs, n) if how == "pixel" else draw_smooth(size, box, faces, n)
+        draw = {"pixel": lambda: draw_pixel(size, grid, runs, n), "smooth": lambda: draw_smooth(size, box, faces, n),
+                "header": lambda: draw_header(size, box, faces, n)}[how]
+        img = draw()
         dest = out / "artwork" / name
         img.save(dest, optimize=True)
         entry["artwork"][name] = str(dest.relative_to(REPO))

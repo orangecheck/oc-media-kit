@@ -21175,7 +21175,8 @@
       "avatar-smooth-480x480.png": "dist/orangecheck-mark/artwork/avatar-smooth-480x480.png",
       "og-pixel-1200x630.png": "dist/orangecheck-mark/artwork/og-pixel-1200x630.png",
       "og-smooth-1200x630.png": "dist/orangecheck-mark/artwork/og-smooth-1200x630.png",
-      "banner-pixel-1500x500.png": "dist/orangecheck-mark/artwork/banner-pixel-1500x500.png"
+      "banner-pixel-1500x500.png": "dist/orangecheck-mark/artwork/banner-pixel-1500x500.png",
+      "x-header-1500x500.png": "dist/orangecheck-mark/artwork/x-header-1500x500.png"
     }
   }
 }

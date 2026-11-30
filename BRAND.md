@@ -41,7 +41,9 @@ orangecheck itself.
 - **OAuth provider tiles, Chrome / Firefox extension store** →
   `safearea-on-dark` at 256 or 512 (the 28% padding satisfies the
   store-side cropping rules).
-- **Social avatar** (X / GitHub / npm) → `circle-on-dark` at 512.
+- **Social avatar** (X / GitHub / npm) → for orangecheck itself,
+  `dist/orangecheck-mark/artwork/avatar-smooth-480x480.png`, with
+  `x-header-1500x500.png` as the X header; for a sub-brand, `circle-on-dark` at 512.
 - **README header / docs hero / photo overlay** → `transparent`.
 - **OpenGraph / Twitter card** → `og-on-dark` 1200×630.
 - **Print, monochrome contexts** → `transparent-dark` (glyph-only

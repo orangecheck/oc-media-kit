@@ -318,8 +318,15 @@ dist/orangecheck-mark/
               the pixel tile 48 to 480px
   favicon/    the favicon set ochk.io links
   artwork/    avatar-pixel-480x480, avatar-pixel-960x960, avatar-smooth-480x480,
-              og-pixel-1200x630, og-smooth-1200x630, banner-pixel-1500x500
+              og-pixel-1200x630, og-smooth-1200x630, banner-pixel-1500x500,
+              x-header-1500x500
 ```
+
+For orangecheck's own profiles (X, GitHub, npm), the picture is
+`avatar-smooth-480x480.png` (or `avatar-pixel-960x960.png`), and the X header
+is `x-header-1500x500.png`: the check beside the wordmark, ochk.app's headline
+and its address. Its words are `HEADER_WORDS` in `build/familymark.py`; change
+them there when ochk.app's headline changes, and rebuild.
 
 None of it is drawn here. `build/familymark.py` takes the
 `@orangecheck/mark` version pinned in `build/familymark.lock.json` from npm,
