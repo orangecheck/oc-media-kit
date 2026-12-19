@@ -1,6 +1,6 @@
 """emit_glyphs — the normalized-glyph artifact for @orangecheck/design.
 
-Renders every registered brand glyph (build/brands.py BRANDS) into a single
+Renders every registered brand glyph (build/brands.py ALL_BRANDS) into a single
 committed TypeScript module: 1024-canvas inner-SVG strings with __FG__ /
 __BG__ / __INK__ color sentinels the consumer substitutes at runtime
 (currentColor for silhouettes, fg="none" wireframe mode via the same
