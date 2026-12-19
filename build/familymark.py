@@ -9,7 +9,9 @@ artwork a kit adds from the package's own geometry:
 
   - the pixel mark (the ochk.app design's: 32x20 cells) at whole pixels per cell,
     so no edge is ever a blend;
-  - the smooth mark, supersampled from the package's polygons.
+  - the smooth mark, supersampled from the package's polygons;
+  - a 120 by 120 square of every variant the package draws as a PNG, for an
+    app's logo slot (Google's sign-in screen asks for that size).
 
 build.py runs it and indexes it in manifest.json under "family_mark".
 Alone (no cairosvg needed):
@@ -156,6 +158,57 @@ def draw_header(size: tuple[int, int], box: tuple[int, int], faces, mark_w: int)
     return big.resize(size, Image.Resampling.LANCZOS)
 
 
+# The tile's frame in the package's SVGs: its rounded square, and where the check sits in it.
+TILE_RECT = re.compile(r'<rect width="(\d+)" height="(\d+)" rx="([\d.]+)" fill="(#[0-9A-Fa-f]{6})"/>')
+PLACE = re.compile(r'<g transform="translate\(([\d.]+) ([\d.]+)\)(?: scale\(([\d.]+)\))?">')
+FACE = re.compile(r'<polygon points="([^"]+)" fill="(#[0-9A-Fa-f]{6})"(?: fill-opacity="([\d.]+)")?/>')
+
+
+def rgba(fill: str, opacity: float = 1.0) -> tuple[int, int, int, int]:
+    return int(fill[1:3], 16), int(fill[3:5], 16), int(fill[5:7], 16), round(255 * opacity)
+
+
+def draw_icon_smooth(svg: str, tile_svg: str, size: int) -> Image.Image:
+    """A smooth variant in a `size` square, supersampled: on its tile if it has one, else on
+    transparent, where the tile puts the check."""
+    faces = [(rgba(fill, float(op or 1)), [point(p) for p in pts.split()]) for pts, fill, op in FACE.findall(svg)]
+    assert len(faces) == 3, "smooth SVG should hold three faces"
+    frame, rect, place = VIEWBOX.search(tile_svg), TILE_RECT.search(tile_svg), PLACE.search(tile_svg)
+    assert frame and rect and place, "tile SVG has no frame"
+    k = size * SS / int(frame.group(1))
+    tx, ty, s = float(place.group(1)), float(place.group(2)), float(place.group(3) or 1)
+    big = Image.new("RGBA", (size * SS, size * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(big)
+    if TILE_RECT.search(svg):
+        d.rounded_rectangle([0, 0, size * SS - 1, size * SS - 1], radius=float(rect.group(3)) * k, fill=rgba(rect.group(4)))
+    for fill, pts in faces:
+        d.polygon([((tx + x * s) * k, (ty + y * s) * k) for x, y in pts], fill=fill)
+    # A box average of the supersample: every edge pixel is its coverage, with no ringing into the faces.
+    return big.convert("RGBa").resize((size, size), Image.Resampling.BOX).convert("RGBA")
+
+
+def draw_icon_pixel(svg: str, grid: tuple[int, int], size: int, cell: int) -> Image.Image:
+    """A pixel variant in a `size` square at `cell` whole px a cell, centred: on its tile if it has one."""
+    _, runs = pixel_cells(svg)
+    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    frame, rect = VIEWBOX.search(svg), TILE_RECT.search(svg)
+    if rect:
+        d.rounded_rectangle([0, 0, size - 1, size - 1], radius=float(rect.group(3)) * size / int(frame.group(1)), fill=rgba(rect.group(4)))
+    ox, oy = (size - grid[0] * cell) // 2, (size - grid[1] * cell) // 2
+    for fill, x, y, n in runs:
+        d.rectangle([ox + x * cell, oy + y * cell, ox + (x + n) * cell - 1, oy + (y + 1) * cell - 1], fill=rgba(fill))
+    return img
+
+
+# Square icons: every variant the package draws as a PNG (mono takes the page's colour, so it has none).
+# The pixel ones draw 3 px a cell: the tile's own proportion is 2.5, and a logo slot shows them small.
+ICON = 120
+ICON_CELL = 3
+ICONS = [("brand", "smooth"), ("tile", "smooth"), ("mono-black", "smooth"), ("mono-white", "smooth"),
+         ("pixel-brand", "pixel"), ("pixel-tile", "pixel")]
+
+
 # The artwork a kit adds: (file, canvas, how, size). Pixel scales are whole px per cell, so every edge stays hard.
 ARTWORK = [
     ("avatar-pixel-480x480.png", (480, 480), "pixel", 10),
@@ -197,6 +250,14 @@ def build(out: Path, data: bytes, package: str) -> dict:
         draw = {"pixel": lambda: draw_pixel(size, grid, runs, n), "smooth": lambda: draw_smooth(size, box, faces, n),
                 "header": lambda: draw_header(size, box, faces, n)}[how]
         img = draw()
+        dest = out / "artwork" / name
+        img.save(dest, optimize=True)
+        entry["artwork"][name] = str(dest.relative_to(REPO))
+    tile = files["svg/orangecheck-mark-tile.svg"].decode()
+    for variant, how in ICONS:
+        svg = files[f"svg/orangecheck-mark-{variant}.svg"].decode()
+        img = draw_icon_smooth(svg, tile, ICON) if how == "smooth" else draw_icon_pixel(svg, grid, ICON, ICON_CELL)
+        name = f"icon-{variant}-{ICON}x{ICON}.png"
         dest = out / "artwork" / name
         img.save(dest, optimize=True)
         entry["artwork"][name] = str(dest.relative_to(REPO))

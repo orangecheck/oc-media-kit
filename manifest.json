@@ -21176,7 +21176,13 @@
       "og-pixel-1200x630.png": "dist/orangecheck-mark/artwork/og-pixel-1200x630.png",
       "og-smooth-1200x630.png": "dist/orangecheck-mark/artwork/og-smooth-1200x630.png",
       "banner-pixel-1500x500.png": "dist/orangecheck-mark/artwork/banner-pixel-1500x500.png",
-      "x-header-1500x500.png": "dist/orangecheck-mark/artwork/x-header-1500x500.png"
+      "x-header-1500x500.png": "dist/orangecheck-mark/artwork/x-header-1500x500.png",
+      "icon-brand-120x120.png": "dist/orangecheck-mark/artwork/icon-brand-120x120.png",
+      "icon-tile-120x120.png": "dist/orangecheck-mark/artwork/icon-tile-120x120.png",
+      "icon-mono-black-120x120.png": "dist/orangecheck-mark/artwork/icon-mono-black-120x120.png",
+      "icon-mono-white-120x120.png": "dist/orangecheck-mark/artwork/icon-mono-white-120x120.png",
+      "icon-pixel-brand-120x120.png": "dist/orangecheck-mark/artwork/icon-pixel-brand-120x120.png",
+      "icon-pixel-tile-120x120.png": "dist/orangecheck-mark/artwork/icon-pixel-tile-120x120.png"
     }
   }
 }

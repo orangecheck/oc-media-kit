@@ -319,8 +319,15 @@ dist/orangecheck-mark/
   favicon/    the favicon set ochk.io links
   artwork/    avatar-pixel-480x480, avatar-pixel-960x960, avatar-smooth-480x480,
               og-pixel-1200x630, og-smooth-1200x630, banner-pixel-1500x500,
-              x-header-1500x500
+              x-header-1500x500, and icon-<variant>-120x120 for brand, tile,
+              mono-black, mono-white, pixel-brand and pixel-tile
 ```
+
+For an app's logo slot that asks for a small square, such as Google's sign-in
+screen (120 by 120, under 1 MB), use `icon-tile-120x120.png`. The brand
+icon's top face is near-white and disappears on a white page; mono-white is
+for a dark one. The smooth icons put the check where the tile does; the pixel
+ones draw 3 px a cell.
 
 For orangecheck's own profiles (X, GitHub, npm), the picture is
 `avatar-smooth-480x480.png` (or `avatar-pixel-960x960.png`), and the X header
