@@ -3,17 +3,17 @@
 The single-source-of-truth media kit for the OrangeCheck family —
 every brand mark, every variant, every size, in SVG and PNG.
 
-Fifteen brands. 570 SVGs. 4,890 PNGs. 750 aurora social banners. 450
+Twelve brands. 456 SVGs. 3,912 PNGs. 600 aurora social banners. 360
 YouTube channel assets. One machine-readable manifest.
 No words inside the marks, ever — icon-only.
 
 ```
-ochk.io       attest.ochk.io   ochk.io/docs   me.ochk.io
-vault.ochk.io lock.ochk.io     vote.ochk.io
-stamp.ochk.io agent.ochk.io    pledge.ochk.io analytics.ochk.io
-btc.ochk.io   chat.ochk.io     cosign.ochk.io
-globe.ochk.io
+attest.ochk.io  lock.ochk.io    vote.ochk.io    stamp.ochk.io
+agent.ochk.io   pledge.ochk.io  vault.ochk.io   chat.ochk.io
+cosign.ochk.io  btc.ochk.io     globe.ochk.io   analytics.ochk.io
 ```
+
+orangecheck's own mark, the check, is in `dist/orangecheck-mark/`.
 
 ## How to use
 
@@ -85,7 +85,7 @@ Every brand ships the same 26-variant set:
 | `square-black-on-orange`      | dark silhouette on orange tile                 |
 | `rounded-on-dark`             | iOS home-screen · apple-touch source           |
 | `rounded-on-light`            | rounded, light surface                         |
-| `rounded-white-on-orange`     | rounded orange tile · canonical favicon for §/vote |
+| `rounded-white-on-orange`     | rounded orange tile · canonical favicon for vote and btc |
 | `rounded-black-on-orange`     | rounded orange tile · dark glyph               |
 | `safearea-on-dark`            | OAuth tiles · ext store (28% pad)              |
 | `safearea-on-light`           | safe-area, light surface                       |
@@ -185,7 +185,7 @@ paths, so the assets carry no font dependency.
 | `github`   | 1280×640   | GitHub repo social-preview       |
 
 Each size renders for all **5 skins** (`orangecheck` · `phosphor` · `lightning`
-· `gold` · `ember`) × **2 modes** (`dark` · `light`) = 50 per brand, 750 total.
+· `gold` · `ember`) × **2 modes** (`dark` · `light`) = 50 per brand, 600 total.
 The skin accent recolours the brand/primary aurora clouds exactly like the
 runtime; green/blue stay stable. Index under each brand's `banners` key in
 `manifest.json` (`size → skins → skin → mode → {svg, png}`).
@@ -209,7 +209,7 @@ field + outline-path text, recoloured per skin.
 | `thumbnail`   | 1280×720   | Video thumbnail · true 16:9                         |
 | `avatar`      | 800×800    | Channel profile picture · circle, accent glyph, no aurora (the icon also renders at 98px, so legibility-first) |
 
-Each renders for all **5 skins** × **2 modes** = 30 per brand, 450 total. Index
+Each renders for all **5 skins** × **2 modes** = 30 per brand, 360 total. Index
 under each brand's `youtube` key in `manifest.json`
 (`asset → skin → mode → {svg, png}`).
 
@@ -274,14 +274,11 @@ Every `dist/<slug>/favicon/` carries:
 `dark` is `#0a0a0a` everywhere. Some legacy per-site favicon SVGs used
 `#0b0909`; the kit normalizes to `#0a0a0a` and acts as the new SoT.
 
-## The 15 brand marks
+## The 12 brand marks
 
 | Slug          | Host                | Mark                                                                |
 |---------------|---------------------|---------------------------------------------------------------------|
-| `orangecheck` | —                   | `§` (section sign); ochk.io now shows the check, see below          |
 | `attest`      | `attest.ochk.io`    | scalloped badge + check (the original OrangeCheck protocol)         |
-| `docs`        | —                   | page with three text-lines; ochk.io/docs now shows the check        |
-| `me`          | `me.ochk.io`        | person silhouette in a stamp frame                                  |
 | `vault`       | `vault.ochk.io`     | shackle + safe body + dial                                          |
 | `chat`        | `chat.ochk.io`      | speech bubble + three message dots                                 |
 | `cosign`      | `cosign.ochk.io`    | two people side by side inside the stamp frame                      |
@@ -298,8 +295,6 @@ No wordmarks. Marks are icon-only.
 
 orangecheck's own mark is the isometric check, drawn in
 [`@orangecheck/mark`](https://www.npmjs.com/package/@orangecheck/mark).
-ochk.io and ochk.io/docs take their favicons from its `assets/favicon/`
-set, not from `dist/orangecheck/` or `dist/docs/`.
 
 ## orangecheck's mark: smooth and in pixels
 
@@ -367,6 +362,3 @@ mark and every variant.
 The files are CC-BY-4.0 · attribute to `ochk.io`. The licence covers
 the files, not the marks: using a mark is governed by the trademark
 policy (`TRADEMARK.md` in `oc-packages`).
-
-The `archive/` directory preserves the 2026-05 §-mark generation
-experiment that seeded this repo.

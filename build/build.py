@@ -334,7 +334,7 @@ def variants_for(brand: Brand, primary: str) -> list[tuple[str, str, tuple[int, 
     #   transparent-outline-dark
     #   transparent-outline-light
     #
-    # For glyph-only brands (orangecheck §, vote bars) the "outline" rendering
+    # For glyph-only brands (vote bars, ₿) the "outline" rendering
     # collapses to the same as "mono" (there's no outer surface to drop) —
     # but we still emit the file so every brand has identical surface.
     out.append((
@@ -573,7 +573,7 @@ def build_brand(brand: Brand, primary: str, bdir: Path, full_png: bool = True) -
     # ---- favicon bundle ----
     # Brand.favicon_variant / Brand.apple_touch_variant override the default.
     # The family default is square-on-dark (orange detail on dark) but
-    # glyph-only brands (orangecheck §, vote bars) override to
+    # glyph-only brands (vote bars, ₿) override to
     # rounded-white-on-orange — at 16×16 the orange tile reads as the family
     # color where a tiny orange glyph on dark backdrop disappears.
     canonical_svg = svg_paths[brand.favicon_variant]

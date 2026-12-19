@@ -24,7 +24,7 @@ from __future__ import annotations
 import hashlib
 import pathlib
 
-from brands import BRANDS
+from brands import ALL_BRANDS
 
 FG, BG, INK = "__FG__", "__BG__", "__INK__"
 OUT = pathlib.Path(__file__).resolve().parent.parent / "dist" / "glyphs" / "glyphs.ts"
@@ -43,7 +43,7 @@ def main() -> None:
     #  "__FG__" sentinel, which is never == "none", so no outline branch ran —
     #  that made tiles render as solid blocks and pure-fill marks vanish.)
     entries: list[tuple[str, str]] = []
-    for brand in BRANDS:
+    for brand in ALL_BRANDS:  # the retired ones too: glyphs.ts is vendored as it is
         fg_arg = INK if brand.is_glyph_only else "none"
         inner = brand.glyph(fg_arg, BG, INK, 1024)
         if "`" in inner or "${" in inner:  # would break the TS template literal

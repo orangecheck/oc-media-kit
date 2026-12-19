@@ -18,20 +18,16 @@ always a separate text element next to the mark in headers (see
 The 12 marks are siblings in one family, drawn in a shared sharp,
 boxy cypherpunk language. Most sub-brand marks share a common chrome
 — a filled orange square with an outlined inner frame — and vary by
-the inner glyph (anchor / padlock / "P" / chevron / person / etc.).
-Two glyphs break the chrome on purpose: `orangecheck` is the §
-section sign on a backdrop, and `vote` is three ascending bars on
-transparency.
+the inner glyph (anchor / padlock / "P" / chevron / two people / etc.).
+Two glyphs break the chrome on purpose: `vote` is three ascending bars
+on transparency, and `btc` is the ₿ glyph.
 
-The family's own mark is the isometric check, not the §. It is drawn
-in [`@orangecheck/mark`](https://www.npmjs.com/package/@orangecheck/mark),
-not in this kit, and ochk.io and ochk.io/docs take their icons from its
-`assets/favicon/` set. The kit carries the published files, and artwork
+The family's own mark is the isometric check. It is drawn in
+[`@orangecheck/mark`](https://www.npmjs.com/package/@orangecheck/mark),
+not in this kit. The kit carries the published files, and artwork
 drawn from them, in `dist/orangecheck-mark/`: the smooth mark beside words,
 the pixel mark (the same check in 32 by 20 square cells) where it stands
-alone, at whole pixels a cell. The kit's `orangecheck` (§) and `docs` entries
-stay for artwork made with them; do not use them for a new icon of
-orangecheck itself.
+alone, at whole pixels a cell.
 
 ### When to use which variant
 
@@ -44,6 +40,8 @@ orangecheck itself.
 - **Social avatar** (X / GitHub / npm) → for orangecheck itself,
   `dist/orangecheck-mark/artwork/avatar-smooth-480x480.png`, with
   `x-header-1500x500.png` as the X header; for a sub-brand, `circle-on-dark` at 512.
+- **App logo slot** (a small square, such as Google's sign-in screen at
+  120×120) → `dist/orangecheck-mark/artwork/icon-tile-120x120.png`.
 - **README header / docs hero / photo overlay** → `transparent`.
 - **OpenGraph / Twitter card** → `og-on-dark` 1200×630.
 - **Print, monochrome contexts** → `transparent-dark` (glyph-only

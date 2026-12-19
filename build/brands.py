@@ -65,12 +65,11 @@ GlyphFn = Callable[..., str]
 # (e.g. orangecheck, vote — single-color shapes).
 
 # ---------------------------------------------------------------------------
-# orangecheck (root umbrella, ochk.io)
+# orangecheck's old § mark (retired: the family's mark is the check)
 # ---------------------------------------------------------------------------
 # The § (section sign) glyph extracted from DejaVu Sans Mono Bold as raw
-# SVG path data — no font dependency at render time. Same path as the
-# 2026-05 §-mark experiment under archive/. The path is authored in font
-# coordinates; the build pipeline handles centering and scaling.
+# SVG path data — no font dependency at render time. The path is authored
+# in font coordinates; the build pipeline handles centering and scaling.
 
 ORANGECHECK_GLYPH_D = (
     "M518 856Q463 820 438.5 785.5Q414 751 414 711Q414 657 462.5 613.0Q511 569 711 473Q766 509 790.5 543.5Q815 578 815 621Q815 702 550 840"
@@ -378,19 +377,22 @@ class Brand:
     tagline: str             # one-line tagline for OG
     glyph: GlyphFn           # (fg, bg, ink, canvas) -> svg inner content
     glyph_frac: float = 0.78
-    # If True, the glyph naturally lives "on transparent" (e.g. a § character
+    # If True, the glyph naturally lives "on transparent" (e.g. the ₿
     # or three vote bars). The standard sub-brand glyphs ARE the full mark
     # (filled square + frame + detail) and ignore this flag.
     is_glyph_only: bool = False
     # Which variant to use as the canonical favicon source. Defaults to
     # the dark-bg square mark, but brands whose identity is orange-dominant
-    # (orangecheck §, vote bars) override to a rounded white-on-orange tile
+    # (vote bars, ₿) override to a rounded white-on-orange tile
     # so the family color reads at favicon scale.
     favicon_variant: str = "square-on-dark"
     apple_touch_variant: str = "rounded-on-dark"
+    # A mark no site uses: build.py draws no files for it. Its glyph stays only so
+    # emit_glyphs.py writes dist/glyphs/glyphs.ts as the frozen @orangecheck/design vendored it.
+    retired: bool = False
 
 
-BRANDS: list[Brand] = [
+ALL_BRANDS: list[Brand] = [
     Brand(
         slug="orangecheck",
         label="orangecheck",
@@ -405,6 +407,7 @@ BRANDS: list[Brand] = [
         # but with the canonical § glyph instead of a check.
         favicon_variant="rounded-white-on-orange",
         apple_touch_variant="rounded-white-on-orange",
+        retired=True,
     ),
     Brand(
         slug="attest",
@@ -419,6 +422,7 @@ BRANDS: list[Brand] = [
         hostname="docs.ochk.io",
         tagline="unified reference for the orangecheck family",
         glyph=docs_glyph,
+        retired=True,
     ),
     Brand(
         slug="me",
@@ -426,6 +430,7 @@ BRANDS: list[Brand] = [
         hostname="me.ochk.io",
         tagline="consumer bitcoin-backed identity",
         glyph=me_glyph,
+        retired=True,
     ),
     Brand(
         slug="vault",
@@ -505,7 +510,7 @@ BRANDS: list[Brand] = [
         is_glyph_only=True,
         # The mark IS the orange tile: ₿ rendered white on a rounded orange
         # square reads at favicon scale and leads with the family color, same
-        # treatment as the orangecheck § and vote bars (a glyph-only mark on a
+        # treatment as the vote bars (a glyph-only mark on a
         # dark backdrop disappears at 16×16).
         favicon_variant="rounded-white-on-orange",
         apple_touch_variant="rounded-white-on-orange",
@@ -518,6 +523,9 @@ BRANDS: list[Brand] = [
         glyph=globe_glyph,
     ),
 ]
+
+# The marks the kit draws: every brand a site uses.
+BRANDS: list[Brand] = [b for b in ALL_BRANDS if not b.retired]
 
 
 # ---------------------------------------------------------------------------
@@ -537,7 +545,7 @@ BRANDS: list[Brand] = [
 #   og-on-dark         og card     dark-bg, big mark         -          -
 #   og-on-orange       og card     orange-bg, white mark     -          -
 #
-# For `is_glyph_only` brands (orangecheck §, vote bars), additional
+# For `is_glyph_only` brands (vote bars, ₿), additional
 # inverted variants (white-on-orange, black-on-orange) are emitted too —
 # those make sense for a single-color glyph. For full-stack glyphs that
 # already include the orange square (stamp/lock/etc.), inverted
